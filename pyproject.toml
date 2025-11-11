@@ -1,0 +1,22 @@
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ps-rl-agent"
+version = "0.1.0"
+description = "Pokémon Showdown Reinforcement Learning Agent (mock environment)"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Your Name"}]
+dependencies = [
+    "gymnasium>=0.29.1",
+    "numpy>=1.25.0",
+    "torch>=2.1.0",
+    "stable-baselines3>=2.3.0",
+    "pyyaml>=6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

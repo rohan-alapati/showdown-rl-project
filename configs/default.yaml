@@ -1,0 +1,41 @@
+
+seed: 42
+
+env:
+  format: "3v3"           # "3v3" or "6v6"
+  n_moves: 4              # up to 4 moves
+  n_switches: 5           # up to 5 switches
+  max_turns: 200
+  observation_dim: 64
+  opponent: "heuristic"   # "heuristic" or "random"
+  illegal_penalty: -0.02  # penalty if agent selects illegal action
+  per_turn_penalty: -0.001
+
+rewards:
+  win: 1.0
+  loss: -1.0
+  faint_for: 0.05
+  faint_against: -0.05
+  damage_scale: 0.001     # clipped (-0.05, 0.05)
+
+ppo:
+  policy: "MlpPolicy"
+  n_envs: 8
+  total_timesteps: 300000
+  gamma: 0.995
+  gae_lambda: 0.95
+  n_steps: 128
+  batch_size: 1024
+  n_epochs: 3
+  learning_rate: 0.0003
+  clip_range: 0.2
+  ent_coef: 0.01
+
+eval:
+  episodes: 200
+  render: false
+
+paths:
+  checkpoints_dir: "checkpoints"
+  logs_dir: "logs"
+  metrics_csv: "logs/train_metrics.csv"
